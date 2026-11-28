@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kınayı Getir Aney — Anonim Soru-Cevap</title>
+  <link rel="icon" type="image/svg+xml" href="urfa-avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Üst Gezinme Çubuğu -->
+    <header class="topbar">
+      <button class="brand" id="brandBtn" type="button" title="Ana ekrana dön">
+        <span class="brand-mark">
+          <img class="brand-avatar" src="urfa-avatar.svg" alt="Şalvarlı adam ve köylü kız vektörel profil görseli" />
+        </span>
+        <span class="brand-text">Kınayı Getir Aney</span>
+        <span class="brand-badge">Soru-Cevap</span>
+      </button>
+
+      <div class="topbar-actions">
+        <button class="ghost-btn hidden" id="matchesDrawerBtn" type="button">
+          <span>Eşleşmeler</span>
+          <span class="pill-count" id="matchesCount">0</span>
+        </button>
+        <button class="icon-btn hidden" id="profileEditBtn" type="button" title="Profilimi düzenle" aria-label="Profilimi düzenle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- 1. GİRİŞ / PROFİL OLUŞTURMA EKRANI -->
+      <section class="view active" id="onboardingView" aria-labelledby="onboardingTitle">
+        <div class="hero-card surface-card">
+          <div class="eyebrow">Önce sohbet, sonra tanışma</div>
+          <h1 id="onboardingTitle">Fotoğraftan önce <span class="gradient-text">sohbetinle</span> etkile.</h1>
+          <p class="subtitle">
+            Rastgele biriyle anonim eşleş, 3 soru sor ve "Hangisini Tercih Edersin?" mini oyunuyla buzları erit. İkiniz de isterseniz profilleriniz açılır.
+          </p>
+
+          <form id="profileForm" class="profile-form">
+            <div class="form-row two-col">
+              <label class="field">
+                <span>Adın (Açılınca görünür)</span>
+                <input type="text" id="userName" maxlength="24" placeholder="Örn. Deniz" required />
+              </label>
+              <label class="field">
+                <span>Yaşın</span>
+                <input type="number" id="userAge" min="18" max="99" placeholder="25" required />
+              </label>
+            </div>
+
+            <div class="form-row two-col">
+              <label class="field">
+                <span>Şehir</span>
+                <input type="text" id="userCity" maxlength="24" placeholder="İstanbul" required />
+              </label>
+              <label class="field">
+                <span>Anonim Kod Adın</span>
+                <div class="input-with-btn">
+                  <input type="text" id="userAlias" maxlength="28" readonly />
+                  <button type="button" class="mini-refresh" id="rerollAliasBtn" title="Kod adını değiştir">↻</button>
+                </div>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Kısa Tanıtım (Açılınca görünür)</span>
+              <input type="text" id="userBio" maxlength="90" placeholder="Kahve kokusu, akşam yürüyüşleri ve iyi film önerileri..." />
+            </label>
+
+            <div class="field">
+              <span>İlgi Alanların (En fazla 4 seç)</span>
+              <div class="tag-picker" id="interestPicker"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn full-width">
+                <span>Hemen Başla</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 2. RASTGELE EŞLEŞME LOBİSİ -->
+      <section class="view" id="lobbyView" aria-labelledby="lobbyTitle">
+        <div class="lobby-card surface-card">
+          <div class="radar-wrap">
+            <div class="radar-ring ring-1"></div>
+            <div class="radar-ring ring-2"></div>
+            <div class="radar-core" id="radarCore">
+              <img class="radar-avatar" src="urfa-avatar.svg" alt="Şalvarlı adam ve köylü kız vektörel profil görseli" />
+            </div>
+          </div>
+
+          <div class="status-chip" id="lobbyStatusChip">
+            <span class="live-dot"></span>
+            <span id="onlineCountText">Ağa bağlanılıyor...</span>
+          </div>
+
+          <h2 id="lobbyTitle">Rastgele biriyle tanışmaya hazır mısın?</h2>
+          <p class="subtitle" id="lobbySubtitle">
+            Kimliğin gizli kalacak. Sorularını sor, Buz Kırıcı mini oyununu oyna ve aranızdaki uyumu gör.
+          </p>
+
+          <div class="lobby-actions">
+            <button type="button" class="primary-btn large" id="findMatchBtn">
+              Rastgele Eşleş
+            </button>
+          </div>
+
+          <div class="how-it-works">
+            <div class="step-pill"><strong>1.</strong> Anonim Eşleş</div>
+            <div class="step-pill"><strong>2.</strong> 3 Soru + Buz Kırıcı</div>
+            <div class="step-pill"><strong>3.</strong> Profili Aç</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. BLIND Q&A VE AÇILMIŞ SOHBET EKRANI -->
+      <section class="view" id="chatView" aria-label="Soru Cevap Alanı">
+        <div class="chat-layout surface-card">
+          <!-- Partner Üst Kartı -->
+          <div class="partner-header">
+            <div class="partner-identity">
+              <div class="avatar-mask" id="partnerAvatar">
+                <span id="partnerAvatarText">?</span>
+                <span class="lock-badge" id="lockBadge" title="Profil henüz gizli">🔒</span>
+              </div>
+              <div>
+                <div class="partner-name-row">
+                  <h3 id="partnerDisplayName">Gizemli Kişi</h3>
+                  <span class="clue-pill" id="partnerCluePill">Ortak 2 ilgi</span>
+                  <span class="sync-pill hidden" id="syncScorePill">Uyum %0</span>
+                </div>
+                <p class="partner-meta" id="partnerMeta">Kimlik 3 soru sonunda açılacak</p>
+              </div>
+            </div>
+
+            <div class="partner-actions">
+              <button type="button" class="icebreaker-toggle-btn" id="toggleIcebreakerBtn" title="Buz Kırıcı mini oyunu">
+                ⚡ Buz Kırıcı
+              </button>
+              <button type="button" class="ghost-btn danger-hover" id="skipMatchBtn" title="Bu eşleşmeyi geç">
+                Pas Geç
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Turlu İlerleme Çubuğu -->
+          <div class="progress-bar-area" id="progressArea">
+            <div class="progress-labels">
+              <span id="turnLabel">Tur 1 / 3 — Soru Sırası</span>
+              <span id="turnHint">İlk soruyu sor veya Buz Kırıcı oyna</span>
+            </div>
+            <div class="progress-segments" aria-hidden="true">
+              <div class="segment" id="seg1"></div>
+              <div class="segment" id="seg2"></div>
+              <div class="segment" id="seg3"></div>
+            </div>
+          </div>
+
+          <!-- Açılan Profil Kartı (Reveal Sonrası Görünür) -->
+          <div class="revealed-banner hidden" id="revealedBanner">
+            <div class="revealed-content">
+              <span class="revealed-tag">Profiller Açıldı ✨</span>
+              <p id="revealedBioText"></p>
+              <div class="revealed-tags" id="revealedInterestTags"></div>
+            </div>
+          </div>
+
+          <!-- Mesaj / Soru-Cevap Akışı -->
+          <div class="messages-feed" id="messagesFeed" aria-live="polite"></div>
+
+          <!-- BUZ KIRICI MİNİ OYUN PANELİ -->
+          <div class="icebreaker-panel hidden" id="icebreakerPanel">
+            <div class="icebreaker-head">
+              <div>
+                <span class="icebreaker-kicker">Buz Kırıcı Mini Oyun</span>
+                <h4 id="icebreakerPrompt">Hangisini tercih edersin?</h4>
+              </div>
+              <div class="icebreaker-controls">
+                <button type="button" class="icon-btn small-square" id="nextIcebreakerBtn" title="Başka ikili getir">↻</button>
+                <button type="button" class="icon-btn small-square" id="closeIcebreakerBtn" title="Kapat">✕</button>
+              </div>
+            </div>
+            <div class="icebreaker-choices">
+              <button type="button" class="choice-card" id="choiceLeftBtn">
+                <span class="choice-tag">Seçenek A</span>
+                <span class="choice-label" id="choiceLeftLabel"></span>
+              </button>
+              <div class="vs-badge" aria-hidden="true">veya</div>
+              <button type="button" class="choice-card" id="choiceRightBtn">
+                <span class="choice-tag">Seçenek B</span>
+                <span class="choice-label" id="choiceRightLabel"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Karar Paneli (3 Tur Bitince Çıkar) -->
+          <div class="reveal-decision-panel hidden" id="revealDecisionPanel">
+            <div class="decision-inner">
+              <h4 id="decisionTitle">3 soru tamamlandı! Profili açalım mı?</h4>
+              <p id="decisionSubtitle">İkiniz de kabul ederseniz gerçek isimleriniz, yaşınız ve kısa tanıtımınız görünür olur.</p>
+              <div class="decision-buttons" id="decisionButtons">
+                <button type="button" class="ghost-btn" id="declineRevealBtn">Yeni Birini Bul</button>
+                <button type="button" class="primary-btn" id="acceptRevealBtn">Profili Aç ✨</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soru Önerileri + Mesaj Girişi -->
+          <div class="composer-area" id="composerArea">
+            <div class="prompt-suggestions" id="promptSuggestions">
+              <button type="button" class="shuffle-prompts-btn" id="shufflePromptsBtn" title="Soruları yenile">🎲 Soru Öner</button>
+              <div class="suggestion-chips" id="suggestionChips"></div>
+            </div>
+
+            <form class="composer-form" id="composerForm">
+              <input
+                type="text"
+                id="messageInput"
+                maxlength="240"
+                autocomplete="off"
+                placeholder="Sorunu buraya yaz veya yukarıdan seç..."
+                required
+              />
+              <button type="submit" class="send-btn" id="sendBtn" aria-label="Gönder">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Eşleşmeler Çekmecesi -->
+  <aside class="drawer-backdrop hidden" id="matchesDrawer" aria-hidden="true">
+    <div class="drawer-panel surface-card">
+      <div class="drawer-header">
+        <h3>Açılan Eşleşmeler</h3>
+        <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="drawer-list" id="matchesList"></div>
+      <div class="drawer-footer">
+        <button type="button" class="ghost-btn small" id="resetAppBtn">Oturumu Sıfırla</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Bildirimi -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
