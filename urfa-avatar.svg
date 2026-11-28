@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Şalvarlı adam ve köylü kız vektörel illüstrasyon">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1f2" />
+      <stop offset="55%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#e0e7ff" />
+    </linearGradient>
+    <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.16" />
+    </linearGradient>
+    <linearGradient id="bubbleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Arka Plan -->
+  <rect width="240" height="240" rx="48" fill="url(#skyGrad)" />
+
+  <!-- Şanlıurfa Taş Kemer Silüeti -->
+  <path d="M24 240 V112 C24 54 68 24 120 24 C172 24 216 54 216 112 V240 Z" fill="url(#archGrad)" />
+  <path d="M44 240 V120 C44 74 78 46 120 46 C162 46 196 74 196 120 V240" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="3" />
+
+  <!-- Zemin -->
+  <ellipse cx="120" cy="214" rx="92" ry="16" fill="#4338ca" fill-opacity="0.12" />
+
+  <!-- İp Telefon Hattı -->
+  <path d="M84 114 Q120 144 156 114" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" />
+
+  <!-- Ortadaki Soru Balonu (?) -->
+  <g transform="translate(120, 66)">
+    <circle cx="0" cy="0" r="22" fill="url(#bubbleGrad)" />
+    <path d="M-6 18 L0 27 L6 18 Z" fill="#6366f1" />
+    <text x="0" y="8" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="25" fill="#ffffff">?</text>
+  </g>
+
+  <!-- Parıltılar -->
+  <path d="M52 58 L55 64 L61 67 L55 70 L52 76 L49 70 L43 67 L49 64 Z" fill="#f43f5e" opacity="0.7" />
+  <path d="M188 54 L190 59 L195 61 L190 63 L188 68 L186 63 L181 61 L186 59 Z" fill="#6366f1" opacity="0.7" />
+
+  <!-- SOL KARAKTER: Şalvarlı Adam (Sırtı merkeze yakın, hafif dönük) -->
+  <g id="salvarli-adam">
+    <!-- Ayakkabılar -->
+    <ellipse cx="52" cy="211" rx="9" ry="5" fill="#1e1b4b" />
+    <ellipse cx="76" cy="211" rx="9" ry="5" fill="#1e1b4b" />
+    <!-- Geniş Şalvar -->
+    <path d="M46 154 L84 154 C94 176 92 198 78 208 L68 208 L64 184 L60 208 L50 208 C36 198 36 176 46 154 Z" fill="#1e293b" />
+    <path d="M46 154 L84 154 L82 162 L48 162 Z" fill="#dc2626" />
+    <!-- Gövde (Beyaz Gömlek + İşlemeli Yelek) -->
+    <path d="M46 116 C46 108 54 104 65 104 C76 104 84 108 84 116 L85 154 L45 154 Z" fill="#ffffff" />
+    <path d="M46 114 L58 110 L61 154 L45 154 Z" fill="#b45309" />
+    <path d="M84 114 L72 110 L69 154 L85 154 Z" fill="#b45309" />
+    <path d="M50 124 L56 124 M50 134 L56 134 M74 124 L80 124 M74 134 L80 134" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+    <!-- Kafa -->
+    <circle cx="65" cy="86" r="17" fill="#f3c6a5" />
+    <!-- Saç & Poşu / Kasket Dokunuşu -->
+    <path d="M48 84 C48 70 58 65 68 66 C78 67 83 74 82 83 C76 77 56 77 48 84 Z" fill="#1e1b4b" />
+    <!-- Gözler & Bıyık -->
+    <circle cx="71" cy="85" r="2.1" fill="#1e1b4b" />
+    <path d="M62 93 Q69 90 77 94 Q71 97 62 93 Z" fill="#1e1b4b" />
+    <!-- Kol ve İp Telefon Bardağı -->
+    <path d="M79 118 Q88 124 85 108" fill="none" stroke="#f3c6a5" stroke-width="7" stroke-linecap="round" />
+    <path d="M80 105 L90 103 L88 115 L81 114 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" />
+  </g>
+
+  <!-- SAĞ KARAKTER: Köylü Kız -->
+  <g id="koylu-kiz">
+    <!-- Ayakkabılar -->
+    <ellipse cx="164" cy="211" rx="8" ry="4.5" fill="#881337" />
+    <ellipse cx="185" cy="211" rx="8" ry="4.5" fill="#881337" />
+    <!-- Uzun Desenli Etek / Entari -->
+    <path d="M158 148 L190 148 L202 206 C186 211 162 211 148 206 Z" fill="#e11d48" />
+    <!-- Beyaz Önük / Önlük Detayı -->
+    <path d="M164 152 L184 152 L189 198 C179 201 169 201 160 198 Z" fill="#fff1f2" />
+    <circle cx="174" cy="172" r="3" fill="#f59e0b" />
+    <circle cx="168" cy="184" r="2.5" fill="#f43f5e" />
+    <circle cx="180" cy="184" r="2.5" fill="#6366f1" />
+    <!-- Üst Yelek -->
+    <path d="M158 114 C158 106 165 103 174 103 C183 103 190 106 190 114 L191 148 L157 148 Z" fill="#4338ca" />
+    <path d="M167 104 L174 128 L181 104 Z" fill="#ffffff" />
+    <!-- Kafa -->
+    <circle cx="174" cy="86" r="16" fill="#f6cfb2" />
+    <!-- Renkli Yazma / Eşarp -->
+    <path d="M157 85 C157 69 169 63 180 65 C191 67 195 79 194 94 C194 103 189 109 185 110 C188 97 184 82 173 79 C166 77 161 81 157 85 Z" fill="#f43f5e" />
+    <circle cx="178" cy="72" r="2.2" fill="#fde68a" />
+    <circle cx="186" cy="80" r="2" fill="#ffffff" />
+    <circle cx="188" cy="92" r="2.2" fill="#fde68a" />
+    <!-- Göz & Gülümseme -->
+    <circle cx="167" cy="85" r="2.1" fill="#1e1b4b" />
+    <path d="M163 93 Q167 97 172 93" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round" />
+    <!-- Kol ve İp Telefon Bardağı -->
+    <path d="M160 118 Q152 124 155 108" fill="none" stroke="#f6cfb2" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M150 103 L160 105 L159 114 L152 115 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" />
+  </g>
+</svg>
